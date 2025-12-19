@@ -1,0 +1,118 @@
+.note {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+
+    cursor: grab;
+
+    // Prevent text selection while dragging
+    user-select: none;
+}
+
+.note:active {
+    cursor: grabbing;
+}
+
+.note:has(.resizeHandle:hover) {
+    filter: brightness(0.97);
+}
+
+.header {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+
+    background: rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.body {
+    flex: 1;
+    padding: 10px 12px;
+
+    font-size: 14px;
+    line-height: 1.35;
+
+    color: rgba(0, 0, 0, 0.82);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grip {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    opacity: 0.45;
+
+    cursor: grab;
+
+    // Prevent image dragging ghost
+    user-select: none;
+    pointer-events: auto;
+}
+
+.note:active .grip {
+    cursor: grabbing;
+}
+
+.note:hover .grip {
+    opacity: 1;
+}
+
+.note:has(.resizeHandle:hover) .grip {
+    opacity: 0.45;
+}
+
+.resizeHandle {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+
+    width: 16px;
+    height: 16px;
+
+    opacity: 0.45;
+
+    cursor: nwse-resize;
+
+    user-select: none;
+    pointer-events: auto;
+}
+
+.resizeHandle:hover {
+    opacity: 1;
+}
+
+.placeholder {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+/* Colors */
+.yellow {
+    background: linear-gradient(180deg, #fff3a6 0%, #ffe36b 100%);
+}
+
+.pink {
+    background: linear-gradient(180deg, #ffd0e6 0%, #ff9ccc 100%);
+}
+
+.blue {
+    background: linear-gradient(180deg, #cfe8ff 0%, #8fc5ff 100%);
+}
+
+.green {
+    background: linear-gradient(180deg, #d7f7d7 0%, #9feaa3 100%);
+}
